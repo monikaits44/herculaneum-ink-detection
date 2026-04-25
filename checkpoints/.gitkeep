@@ -1,0 +1,3 @@
+/home/hpc/b292dc/b292dc14/herculaneum_Z_layer_ink_detection/checkpoints/gp_winner
+resume_timesformer.pt
+resume_unet2d.pt
