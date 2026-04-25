@@ -60,9 +60,6 @@ We have **two scrolls** available:
 
 > **IMPORTANT**: The raw data is read-only and shared among users. All experiment outputs should go into your workspace, never write to the source directory.
 
-> **⚠️ DOWNLOAD ISSUES (as of April 2026)**: The cluster is experiencing issues downloading the full Scroll 1 and Scroll 5 data. Many directories are missing (volumes/, volumes_zarr/, volumes_masked/, etc.). Use the **`vesuvius` Python library** (`pip install vesuvius`, https://pypi.org/project/vesuvius/) to stream missing data on-demand.
-
-> **STORAGE POLICY**: Do NOT use `/home/atuin` to store your data — that space is reserved for scroll data. Use `/home/hpc` or `/home/vault` instead. See https://doc.nhr.fau.de/data/filesystems/
 
 ---
 
@@ -80,12 +77,6 @@ All symlinks live under `data/` and point into the shared storage. Use these for
 | `data/scroll1/instance_labels` | `volumetric-instance-labels/` | ✅ | Manual instance segmentation labels (unpacked) |
 | `data/scroll1/umbilici` | `umbilici/` | ✅ | Scroll center axis coordinates |
 
-**Removed (broken — source data not yet downloaded):**
-- ~~`data/scroll1/volume_scan_A`~~ → `volumes/` directory does not exist on cluster
-- ~~`data/scroll1/volume_scan_B`~~ → same
-- ~~`data/scroll1/volumes_zarr`~~ → `volumes_zarr_standardized/` not on cluster
-- ~~`data/scroll1/volumes_masked`~~ → `volumes_masked/` not on cluster
-
 → **Use `vesuvius` Python library** to stream this missing volume data (see Section 18).
 
 ### Scroll 5 (Test)
@@ -96,12 +87,6 @@ All symlinks live under `data/` and point into the shared storage. Use these for
 | `data/scroll5/thaumato_outputs` | `thaumato_outputs/` | ✅ | ThaumatoAnakalyptor outputs |
 | `data/scroll5/normal_grids` | `normal_grids/` | ✅ | Surface normal grids |
 | `data/scroll5/representations` | `representations/` | ✅ | Direction fields and predictions |
-
-**Removed (broken — source data not yet downloaded):**
-- ~~`data/scroll5/volume_scan`~~ → `volumes/` directory does not exist on cluster
-- ~~`data/scroll5/volume_grids`~~ → not on cluster
-- ~~`data/scroll5/volumes_zarr`~~ → not on cluster
-- ~~`data/scroll5/volumes_zarr_standardized`~~ → not on cluster
 
 → **Use `vesuvius` Python library** to stream this missing volume data (see Section 18).
 
@@ -734,7 +719,5 @@ python -c "import vesuvius; help(vesuvius)"
 
 ---
 
-*Documentation generated: March 9, 2026*
-*Last updated: April 7, 2026 — reflecting partial download state and vesuvius streaming workaround*
 *Data source: `/home/atuin/b292dc/b292dc10/Herculaneum/`*
 *Workspace: `/home/hpc/b292dc/b292dc14/herculaneum_Z_layer_ink_detection/`*
