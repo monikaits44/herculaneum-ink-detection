@@ -1,11 +1,5 @@
 # Depth/Z-Layer Sampling for Ink Detection in Herculaneum Papyri
 ### From Competition Code to Scientific Baseline
-
-**10 ECTS Research Project** | Friedrich-Alexander-Universität Erlangen-Nürnberg  
-**Author:** Monika Chavan (M.Sc. Artificial Intelligence, Matriculation No. 23288066)  
-**Supervisors:** Linda-Sophie Schneider and Thomas Gorges  
-**Report date:** April 2026
-
 ---
 
 ## Overview
@@ -56,8 +50,8 @@ Two architecturally distinct models are used to distinguish architecture-specifi
 
 | Model | Type | Z-Layer Handling | Role |
 |-------|------|-----------------|------|
-| **2D UNet** (EfficientNet-B4 backbone) | Encoder-decoder CNN | Z-layers as input channels | **Primary** — best performance |
-| **TimeSformer** | Vision Transformer | Z-layers as temporal frames (divided space-time attention) | Secondary — GP winner architecture |
+| **2D UNet** (EfficientNet-B4 backbone) | Encoder-decoder CNN | Z-layers as input channels | **Primary** - best performance |
+| **TimeSformer** | Vision Transformer | Z-layers as temporal frames (divided space-time attention) | Secondary - GP winner architecture |
 
 With only 5 input layers, channel-wise convolution (UNet) is better matched to the shallow depth stack than temporal attention (TimeSformer), which requires more frames to be effective.
 
@@ -101,9 +95,9 @@ pip install -r requirements.txt
 ### 2. Checkpoints
 
 Pre-trained weights are in `checkpoints/`:
-- `checkpoints/resume_timesformer.pt` — GP Winner TimeSformer (26 layers)
-- `checkpoints/resume_unet2d.pt` — Our UNet2D (5 layers, 100 epochs)
-- `checkpoints/gp_winner/` — Grand Prize winning model weights
+- `checkpoints/resume_timesformer.pt` - GP Winner TimeSformer (26 layers)
+- `checkpoints/resume_unet2d.pt` - Our UNet2D (5 layers, 100 epochs)
+- `checkpoints/gp_winner/` - Grand Prize winning model weights
 
 ### 3. Run Inference (UNet2D, optimal 5-layer window)
 
@@ -162,7 +156,7 @@ python generate_pseudo_labels.py \
 
 Five controlled experiments, each isolating one variable. All use the held-out test segment (20230504223647), never touched during training.
 
-### Experiment A — Layer-Count Ablation
+### Experiment A - Layer-Count Ablation
 
 **Question:** At what point does adding more Z-layers stop helping?
 
@@ -183,7 +177,7 @@ python experiments/run_ablation.py \
     resume=./checkpoints/resume_unet2d.pt
 ```
 
-### Experiment B — Depth Window Position Sweep
+### Experiment B - Depth Window Position Sweep
 
 **Question:** Which 5-layer window within the 65-layer stack produces the best ink signal?
 
@@ -205,7 +199,7 @@ python experiments/run_position_sweep.py \
     resume=./checkpoints/resume_unet2d.pt
 ```
 
-### Experiment C — Leave-One-Out Layer Sensitivity
+### Experiment C - Leave-One-Out Layer Sensitivity
 
 **Question:** Which individual layers within the 5-layer window contribute most?
 
@@ -227,7 +221,7 @@ python experiments/run_leave_one_out.py \
     resume=./checkpoints/resume_unet2d.pt
 ```
 
-### Experiment D — Cross-Segment Generalization
+### Experiment D - Cross-Segment Generalization
 
 **Question:** Does the default (N=5, s=30) configuration generalize without per-segment tuning?
 
@@ -256,8 +250,8 @@ python experiments/run_cross_segment.py \
 
 **Question:** What causes the default configuration to fail?
 
-- **Segment 20230504094316** (coverage=0.001): *Depth offset* — the true papyrus surface lies outside the fixed 30–34 window. Per-segment intensity profiling would directly resolve this.
-- **Segment 20230503225234** (coverage=0.151, F₀.₅=0.000): *Spatial misalignment* — predictions are spatially plausible but have zero overlap with ground truth, indicating an unregistered Z-axis reversal or pseudo-label error.
+- **Segment 20230504094316** (coverage=0.001): *Depth offset* - the true papyrus surface lies outside the fixed 30–34 window. Per-segment intensity profiling would directly resolve this.
+- **Segment 20230503225234** (coverage=0.151, F₀.₅=0.000): *Spatial misalignment* - predictions are spatially plausible but have zero overlap with ground truth, indicating an unregistered Z-axis reversal or pseudo-label error.
 
 Both failures are data-driven, not model-driven. A static global window is sufficient for most segments; robust deployment requires per-segment depth profiling.
 
