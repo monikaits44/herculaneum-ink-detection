@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Large data (not for GitHub)
+data/Herculaneum_raw
+data/scroll1/**
+data/scroll5/**
+!data/scroll1/.gitkeep
+!data/scroll5/.gitkeep
+data_hpc/
+
+# Model checkpoints (large binaries)
+checkpoints/*.pt
+checkpoints/*.ckpt
+checkpoints/gp_winner/
+!checkpoints/.gitkeep
+
+# Generated experiment outputs
+outputs/experiments/
+outputs/final/
+outputs/final_100ep/
+outputs/backup/
+outputs/analysis/
+!outputs/FREEZE_AUDIT.md
+
+# SLURM logs
+slurm_scripts/logs/
+*.out
+*.err
+
+# IDE / OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Misc
+*.log
+*.tmp
+*.bak
