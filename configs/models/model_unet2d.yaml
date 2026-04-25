@@ -1,0 +1,19 @@
+# ============================================================================
+# Model: 2D UNet — Secondary Comparison Model
+# ============================================================================
+# Encoder-decoder CNN via segmentation-models-pytorch.
+# Z-layers treated as input channels (no temporal ordering assumed).
+# Clean comparison: confirms whether Z-layer findings are architecture-dependent.
+#
+# Requires training from scratch but is fast (~15 epochs).
+# ============================================================================
+
+arch:
+  type: 'unet2d'
+  encoder_name: 'efficientnet-b4'
+  encoder_weights: 'imagenet'         # ImageNet-pretrained encoder
+  in_channels: 5                      # = zlayer.num_layers (auto-overridden)
+  classes: 1
+  activation: null                    # raw logits → sigmoid applied in loss/inference
+
+save: 'unet2d_zlayer.pt'

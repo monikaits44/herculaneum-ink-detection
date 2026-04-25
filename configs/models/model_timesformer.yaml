@@ -1,0 +1,30 @@
+# ============================================================================
+# Model: TimeSformer — GP Canonical Winner
+# ============================================================================
+# Vision Transformer with divided space-time attention.
+# Treats Z-layers as video frames; cross-layer attention models depth.
+#
+# Pre-trained checkpoint: timesformer_wild15_20230702185753_0_fr_i3depoch=12.ckpt
+# Source: https://github.com/younader/Vesuvius-Grandprize-Winner
+#
+# NOTE: The GP checkpoint was trained with num_frames=5. Inference at
+#       different num_layers works but is out-of-distribution.
+#       For rigorous ablation, retrain with matching num_frames.
+# ============================================================================
+
+arch:
+  type: 'timesformer'
+  dim: 512
+  image_size: 64                     # patch size (matches tiling.tile_size)
+  patch_size: 16
+  num_frames: 5                      # must match zlayer.num_layers for training
+  channels: 1                        # grayscale input
+  depth: 8                           # transformer encoder layers
+  heads: 6                           # attention heads
+  dim_head: 64
+  attn_dropout: 0.1
+  ff_dropout: 0.1
+  # decoder: project 16-dim output to 64x64 mask
+  decoder_dim: 16
+
+save: 'timesformer_zlayer.pt'

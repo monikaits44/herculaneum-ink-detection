@@ -1,0 +1,77 @@
+# ============================================================================
+# Z-Layer Ink Detection — Base Configuration
+# ============================================================================
+# Depth/Z Sampling for Ink Detection in Herculaneum Papyri
+#
+# Usage:
+#   python trainer.py configs/config.yaml configs/models/model_timesformer.yaml
+#   python inference.py configs/config.yaml configs/models/model_timesformer.yaml
+# ============================================================================
+
+seed: 42
+resume:                              # path to checkpoint (null = train from scratch)
+save: 'model.pt'
+
+device: 'cuda'
+
+# ---- data paths ----
+data:
+  scroll1_segments: './data/scroll1/segments'
+  scroll5_segments: './data/scroll5/segments'
+  labels_dir: './data/scroll1/pseudo_labels'    # ink labels (inklabels.png per segment) — override with data_hpc path on compute nodes
+  masks_dir: null                                   # segment masks (auto-detected per segment)
+  # shared cluster data (read-only)
+  shared_data: '/home/atuin/b292dc/b292dc10/Herculaneum'
+
+# ---- Z-layer settings ----
+zlayer:
+  start: 30                          # first layer index to load (0-indexed)
+  num_layers: 5                      # must match arch.num_frames for TimeSformer
+  total_layers: 65                   # total layers available per segment
+  center_layer: 32                   # papyrus surface center
+  intensity_clip: 200                # clip pixel values above this (suppress artifacts)
+
+# ---- tiling ----
+tiling:
+  tile_size: 64                      # patch size in pixels
+  stride: 32                         # stride for overlapping tiles (tile_size/2 recommended)
+  pad_to_multiple: 256               # pad segment dims to multiple of this
+
+# ---- training ----
+train:
+  lr: 3e-4
+  num_epochs: 100
+  batch_size: 32
+  weight_decay: 1e-5
+  grad_clip: 5.0
+  scheduler: 'warmup_cosine'         # 'warmup_cosine', 'multistep', 'onecycle'
+  warmup_epochs: 3
+  save_every_k_epochs: 10
+  eval_every_k_epochs: 1
+  num_workers: 4
+  # training segments — verified April 9 2026, only segments with ink pixels > 0
+  train_segments:
+    - '20230504231922'
+    - '20230504225948'
+    - '20230504171956'
+    - '20230504125349'
+  val_segments:
+    - '20230504093154'
+
+# ---- loss ----
+loss:
+  dice_weight: 0.5
+  bce_weight: 0.5
+  bce_smooth_factor: 0.25
+
+# ---- evaluation ----
+eval:
+  batch_size: 64
+  num_workers: 4
+  threshold: 0.4                     # binarization threshold for F0.5 / Dice
+
+# ---- experiment tracking ----
+experiment:
+  base_dir: './outputs/experiments'
+  save_predictions: true
+  save_visualizations: true
